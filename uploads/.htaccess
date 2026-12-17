@@ -1,0 +1,6 @@
+# Folder upload: izinkan diakses (gambar/PDF ditampilkan), TAPI jangan pernah
+# eksekusi file PHP yang mungkin ter-upload di sini (mitigasi upload shell).
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

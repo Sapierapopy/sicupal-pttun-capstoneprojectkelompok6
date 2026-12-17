@@ -1,0 +1,40 @@
+<?php
+if (!defined('SICUPAL_APP')) {
+    exit('Akses langsung tidak diizinkan.');
+}
+
+/**
+ * SICUPAL - config/bsre_config.php.example
+ *
+ * TEMPLATE konfigurasi TTE BSrE (Balai Sertifikasi Elektronik, BSSN).
+ * BELUM AKTIF -- ini cuma contoh strukturnya. Kalau PTTUN sudah punya
+ * kredensial dari BSSN, isi nilainya di bawah, ganti nama file jadi
+ * `bsre_config.php` (hapus ".example"), lalu kabari supaya kode
+ * integrasinya (kirim PDF ke BSrE untuk ditandatangani) diaktifkan.
+ *
+ * JANGAN pernah commit/upload file bsre_config.php (bukan yang .example)
+ * ke tempat publik -- ini berisi kredensial rahasia.
+ */
+
+// ---- Kredensial akun instansi dari BSrE ----
+define('BSRE_BASE_URL', 'https://ISI_BASEURL_DARI_BSRE');   // contoh: https://tte.bsre.id/api
+define('BSRE_USERNAME', 'ISI_USERNAME_INSTANSI');
+define('BSRE_PASSWORD', 'ISI_PASSWORD_INSTANSI');
+
+/**
+ * Daftar pejabat yang boleh pakai TTE BSrE, dipetakan dari NIP internal
+ * SICUPAL ke NIK KTP (yang didaftarkan ke BSrE) + passphrase pribadinya.
+ *
+ * PENTING: passphrase ini milik pribadi tiap pejabat (mereka yang
+ * menentukan sendiri saat registrasi ke BSrE) -- bukan sesuatu yang
+ * admin aplikasi buat/tahu sembarangan. Idealnya tiap pejabat memasukkan
+ * passphrase-nya sendiri saat akan menandatangani (bukan disimpan di
+ * file ini) -- tapi kalau instansi memilih menyimpannya di sini demi
+ * kepraktisan, itu keputusan/risiko yang PTTUN pertimbangkan sendiri.
+ */
+$GLOBALS['BSRE_PEJABAT'] = array(
+    // 'NIP_di_SICUPAL' => array('nik' => 'NIK_KTP_16_digit', 'passphrase' => 'ISI_PASSPHRASE'),
+    // Contoh (HAPUS setelah diisi data asli):
+    // '196009091987031007' => array('nik' => '1671xxxxxxxxxxx', 'passphrase' => 'xxxxxxxx'), // Ketua
+    // 'NIP_SEKRETARIS'     => array('nik' => '1671xxxxxxxxxxx', 'passphrase' => 'xxxxxxxx'), // Sekretaris
+);

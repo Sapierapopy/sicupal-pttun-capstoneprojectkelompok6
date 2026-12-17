@@ -1,0 +1,5 @@
+config/database.php
+config/wa_config.php
+uploads/*
+!uploads/**/.htaccess
+*.log

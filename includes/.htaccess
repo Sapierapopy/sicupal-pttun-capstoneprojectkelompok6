@@ -1,0 +1,4 @@
+# Tolak semua akses langsung dari browser ke folder ini.
+# File di sini hanya boleh dipanggil lewat require/include dari PHP lain.
+Order allow,deny
+Deny from all
